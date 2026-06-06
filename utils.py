@@ -5,6 +5,12 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 from pathlib import Path
 
+
+def _artifacts_dir(chapter):
+    """Return the artifacts directory for a chapter, anchored to the repo root."""
+    return Path(__file__).resolve().parent / "artifacts" / chapter
+
+
 def save_molecular_dataframe(df, filename, chapter="ch01", compress=True):
     """
     Save a pandas DataFrame containing molecular data to a pickle file.
@@ -29,8 +35,7 @@ def save_molecular_dataframe(df, filename, chapter="ch01", compress=True):
     str
         Path to the saved file
     """
-    # Create the artifacts directory if it doesn't exist
-    save_dir = Path(f"artifacts/{chapter}/")
+    save_dir = _artifacts_dir(chapter)
     save_dir.mkdir(parents=True, exist_ok=True)
     
     # Add .pkl or .pkl.gz extension if not present
@@ -72,13 +77,7 @@ def load_molecular_dataframe(filename, chapter="ch01"):
     pandas.DataFrame
         The loaded DataFrame
     """
-    # Create the full file path, anchored to the repo root (the directory
-    # containing utils.py) so that it works regardless of the caller's CWD.
-    # The notebook kernel's CWD can land in arbitrary subdirectories (e.g.
-    # data/ch02/) when cells change directories mid-run, which previously
-    # caused a FileNotFoundError at runtime.
-    repo_root = Path(__file__).resolve().parent
-    file_dir = repo_root / "artifacts" / chapter
+    file_dir = _artifacts_dir(chapter)
     
     # Handle different possible file extensions
     if not (filename.endswith('.pkl') or filename.endswith('.pkl.gz')):
@@ -123,8 +122,8 @@ def list_saved_dataframes(chapter="ch01"):
     list
         List of available dataframe filenames
     """
-    save_dir = Path(f"artifacts/{chapter}/")
-    
+    save_dir = _artifacts_dir(chapter)
+
     if not save_dir.exists():
         print(f"No artifacts directory found for chapter {chapter}")
         return []
