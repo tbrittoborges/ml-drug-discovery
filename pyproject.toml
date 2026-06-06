@@ -46,7 +46,7 @@ dependencies = [
     "umap-learn>=0.5.7",
     "xlrd>=2.0.1",
     "xgboost>=2.1.4",
-    "networkx>=3.4.2",
+    "networkx>=2.8",
     "plotly>=5.24.1",
     "scipy>=1.15.0",
     "tqdm>=4.67.1",
@@ -78,3 +78,8 @@ target-version = ['py311']
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.uv.workspace]
+members = [
+    "book",
+]
